@@ -1,0 +1,86 @@
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s1[100], s2[100], result[200];
+    char ch, *p;
+    int choice, r;
+
+    printf("Enter first string: ");
+    fgets(s1, sizeof(s1), stdin);
+    s1[strcspn(s1, "\n")] = '\0';
+
+    printf("Enter second string: ");
+    fgets(s2, sizeof(s2), stdin);
+    s2[strcspn(s2, "\n")] = '\0';
+
+    do
+    {
+        printf("\n----- STRING OPERATIONS MENU -----\n");
+        printf("1. Length of first string (strlen)\n");
+        printf("2. Copy first string to second (strcpy)\n");
+        printf("3. Concatenate both strings (strcat)\n");
+        printf("4. Compare both strings (strcmp)\n");
+        printf("5. Find a character in first string (strchr)\n");
+        printf("6. Find second string in first string (strstr)\n");
+        printf("7. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Length = %zu\n", strlen(s1));
+                break;
+
+            case 2:
+                strcpy(s2, s1);
+                printf("Second string after copy: %s\n", s2);
+                break;
+
+            case 3:
+                strcpy(result, s1);
+                strcat(result, s2);
+                printf("Concatenated string: %s\n", result);
+                break;
+
+            case 4:
+                r = strcmp(s1, s2);
+                if (r == 0)
+                    printf("Both strings are equal\n");
+                else if (r < 0)
+                    printf("First string is smaller than second\n");
+                else
+                    printf("First string is greater than second\n");
+                break;
+
+            case 5:
+                printf("Enter character to find: ");
+                scanf(" %c", &ch);
+                p = strchr(s1, ch);
+                if (p != NULL)
+                    printf("'%c' found at position %ld\n", ch, p - s1 + 1);
+                else
+                    printf("'%c' not found\n", ch);
+                break;
+
+            case 6:
+                p = strstr(s1, s2);
+                if (p != NULL)
+                    printf("Substring found at position %ld\n", p - s1 + 1);
+                else
+                    printf("Substring not found\n");
+                break;
+
+            case 7:
+                printf("Exiting program\n");
+                break;
+
+            default:
+                printf("Invalid choice, try again\n");
+        }
+    } while (choice != 7);
+
+    return 0;
+}
